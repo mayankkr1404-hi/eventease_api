@@ -1,0 +1,28 @@
+<?php
+
+require_once __DIR__ . '/../../utils/cors.php';
+require_once __DIR__ . '/../../utils/response.php';
+require_once __DIR__ . '/../../config/db.php';
+require_once __DIR__ . '/../../utils/jwt.php';
+require_once __DIR__ . '/../../utils/live_helper.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+    sendResponse(false, 'Only GET requests are allowed.', null, 405);
+}
+
+$eventId = filter_var($_GET['event_id'] ?? null, FILTER_VALIDATE_INT);
+if (!$eventId || $eventId < 1) {
+    sendResponse(false, 'A valid event_id is required.', null, 400);
+}
+
+try {
+    LiveHelper::checkEventAccess($pdo, $eventId);
+    $stats = LiveHelper::getLiveStatistics($pdo, $eventId);
+
+    sendResponse(true, 'Live event statistics retrieved successfully.', $stats);
+} catch (RuntimeException $e) {
+    sendResponse(false, $e->getMessage(), null, $e->getCode() ?: 400);
+} catch (Exception $e) {
+    error_log('Error retrieving live statistics: ' . $e->getMessage());
+    sendResponse(false, 'Unable to retrieve live statistics.', null, 500);
+}

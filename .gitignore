@@ -1,0 +1,31 @@
+# Environment & Secret Files
+.env
+.env.*
+!.env.example
+
+# Composer Dependencies
+/vendor/
+
+# Database Backups & Dumps
+/backups/
+*.sql
+*.sql.gz
+*.sql.bak
+*.dump
+
+# Migration & Rollback SQL Exceptions (Must be tracked)
+!migrations/*.sql
+!migrations/**/*.sql
+
+# Logs & Temporary Files
+*.log
+*.tmp
+*.bak
+*.swp
+*.orig
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,12 @@
+
+{
+  "title": "EventEase Technical Workshop",
+  "description": "A technical workshop for CSE students.",
+  "category_id": 1,
+  "department": "CSE",
+  "venue": "SJBIT Auditorium",
+  "start_time": "2026-12-10 10:00:00",
+  "end_time": "2026-12-10 12:00:00",
+  "registration_deadline": "2026-12-08 23:59:59",
+  "capacity": 100
+}

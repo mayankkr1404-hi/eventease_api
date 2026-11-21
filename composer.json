@@ -1,0 +1,10 @@
+{
+    "name": "eventease/api",
+    "description": "EventEase REST API",
+    "type": "project",
+    "require": {
+        "firebase/php-jwt": "*",
+        "setasign/fpdf": "^1.8",
+        "chillerlan/php-qrcode": "^6.0"
+    }
+}
